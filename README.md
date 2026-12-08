@@ -1,24 +1,21 @@
 # SmartPlate — Food Surplus Analytics & Urgency Prediction
 
-End-to-end data analytics and machine learning project for SmartPlate, covering dataset creation, data cleaning and exploratory analysis, SQL querying, Power BI reporting, urgency-level prediction (`urgency_level`), and an interactive Streamlit application.
+End-to-end data analytics and machine learning project for SmartPlate, combining dataset creation, data cleaning, exploratory data analysis, SQL querying, and Power BI reporting with a supervised classification model predicting `Urgency_Level` (`Low`, `Medium`, `High`, `Critical`) and an interactive Streamlit interface.
 
-## Project Workflow
-- **Data Creation (`01_Data_Creation.ipynb`):** Generates and structures the initial SmartPlate dataset from scratch.
-- **Data Cleaning & EDA (`02_Data_Cleaning_and_EDA.ipynb`):** Cleans data quality issues and explores key patterns, distributions, and food surplus behavior.
-- **Machine Learning (`03_SmartPlate_ML.ipynb`):** Builds, trains, and evaluates a classification model predicting `urgency_level`.
-- **SQL Analytics (`SmartPlate_queries.sql`):** Runs structured SQL queries to extract trends, aggregations, and operational insights.
-- **Business Intelligence (`SmartPlate_PowerBI_Dashboard.pbix`):** Visualizes key metrics and trends through an interactive Power BI report.
-- **Web Application (`app.py`):** Provides an interactive Streamlit interface for exploring predictions and project outputs.
+## Machine Learning & Analytics Highlights
+- **Machine Learning (`03_SmartPlate_ML.ipynb`):** Engineers `Shelf_life(days)` from `Expiry_Date` and `Manufacturing_Date`, builds preprocessing pipelines (`SimpleImputer`, `StandardScaler`, `OneHotEncoder` inside `ColumnTransformer` and `Pipeline`), trains a `RandomForestClassifier` on an 80/20 split (`random_state=42`), evaluates results via `classification_report` and a `Confusion Matrix`, and exports the model with `joblib` (`smartplate_model.pkl`).
+- **Data & BI Analytics (`01_Data_Creation.ipynb`, `02_Data_Cleaning_and_EDA.ipynb`, `SmartPlate_queries.sql`, `SmartPlate_PowerBI_Dashboard.pbix`):** Covers initial dataset creation, cleaning and exploratory analysis on surplus food inventory, structured SQL queries, and visual reporting in Power BI.
+- **Interactive App (`app.py`):** Connects the workflow into a Streamlit application interface.
 
 ## Repository Contents
-- `01_Data_Creation.ipynb` — Initial dataset generation pipeline
+- `01_Data_Creation.ipynb` — Initial SmartPlate dataset creation
 - `02_Data_Cleaning_and_EDA.ipynb` — Data cleaning and exploratory data analysis
-- `03_SmartPlate_ML.ipynb` — Machine learning model development for `urgency_level`
+- `03_SmartPlate_ML.ipynb` — Feature engineering, preprocessing pipeline, `RandomForestClassifier` modeling, evaluation, and export
 - `SmartPlate_queries.sql` — SQL analytical queries
-- `SmartPlate_PowerBI_Dashboard.pbix` — Power BI dashboard file
-- `app.py` — Streamlit application script
+- `SmartPlate_PowerBI_Dashboard.pbix` — Power BI dashboard report
+- `app.py` — Streamlit application interface
 
-## Tools Used
-- Python (`pandas`, `numpy`, `matplotlib`, `seaborn`, `scikit-learn`, `streamlit`)
+## Tech Stack
+- Python (`pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`, `joblib`, `streamlit`)
 - SQL
 - Power BI
